@@ -1,0 +1,80 @@
+.skill-bar-container {
+    margin-bottom: 2rem;
+}
+
+.skill-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.skill-icon {
+    color: var(--color-primary);
+    font-size: 1.2rem;
+}
+
+.skill-header h4 {
+    flex: 1;
+    font-size: 1rem;
+    color: var(--color-white);
+}
+
+.skill-percentage {
+    font-size: 0.9rem;
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+.skill-bar-bg {
+    width: 100%;
+    height: 12px;
+    background: var(--color-bg-variant);
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.skill-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--color-primary), rgba(0, 217, 255, 0.7));
+    border-radius: 10px;
+    transition: width 1.5s ease-in-out;
+    position: relative;
+    box-shadow: 0 0 10px rgba(0, 217, 255, 0.5);
+}
+
+.skill-bar-shine {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, 0.3),
+            transparent);
+    animation: shine 2s infinite;
+}
+
+@keyframes shine {
+    0% {
+        left: -100%;
+    }
+
+    50%,
+    100% {
+        left: 100%;
+    }
+}
+
+/* Light theme adjustments */
+body.light-theme .skill-bar-bg {
+    background: #d0d0d8;
+}
+
+body.light-theme .skill-bar-fill {
+    background: linear-gradient(90deg, #0088cc, rgba(0, 136, 204, 0.7));
+    box-shadow: 0 0 10px rgba(0, 136, 204, 0.4);
+}

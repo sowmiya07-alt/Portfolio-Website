@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 import Contact from './components/contact/Contact';
@@ -13,18 +13,33 @@ import Nav from './components/nav/Nav';
 import PageTransition from './components/PageTransition';
 import HamburgerMenu from './components/hamburger/HamburgerMenu';
 import MusicPlayer from './components/music/MusicPlayer';
+import ThemeToggle from './components/theme/ThemeToggle';
+import ScrollToTop from './components/scrolltotop/ScrollToTop';
+import AOS from 'aos';
+import 'aos/dist/aos.css';
+import { ThemeProvider } from './context/ThemeContext';
 
 import Background from './components/background/Background';
 
 const App = () => {
   const location = useLocation();
 
+  useEffect(() => {
+    AOS.init({
+      duration: 1000,
+      once: false,
+      offset: 100,
+    });
+  }, []);
+
   return (
-    <>
+    <ThemeProvider>
       <Background />
       <HamburgerMenu />
       <Topbar />
       <MusicPlayer />
+      <ThemeToggle />
+      <ScrollToTop />
       <AnimatePresence mode="wait">
         <Routes location={location} key={location.pathname}>
           <Route path="/" element={
@@ -60,9 +75,8 @@ const App = () => {
         </Routes>
       </AnimatePresence>
       <Footer />
-    </>
+    </ThemeProvider>
   )
 }
 
 export default App;
-

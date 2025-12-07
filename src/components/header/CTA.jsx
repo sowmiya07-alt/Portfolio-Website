@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 
 // CV hosted on Google Drive
 const CV = 'https://drive.google.com/uc?export=download&id=15ZgEB3QZSTEb2Y-3ajrTFi4qZjuocCIh';
@@ -9,9 +10,9 @@ const CTA = () => {
       <a href={CV} download className="btn">
         Download CV
       </a>
-      <a href="#contact" className="btn btn-primary">
+      <Link to="/about?chat=open" className="btn btn-primary">
         Let's talk
-      </a>
+      </Link>
     </div>
   );
 };
