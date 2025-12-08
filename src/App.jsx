@@ -15,6 +15,8 @@ import HamburgerMenu from './components/hamburger/HamburgerMenu';
 import MusicPlayer from './components/music/MusicPlayer';
 import ThemeToggle from './components/theme/ThemeToggle';
 import ScrollToTop from './components/scrolltotop/ScrollToTop';
+import EasterEggs from './components/eastereggs/EasterEggs';
+import VoiceCommand from './components/voicecommand/VoiceCommand';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
 import { ThemeProvider } from './context/ThemeContext';
@@ -40,6 +42,8 @@ const App = () => {
       <MusicPlayer />
       <ThemeToggle />
       <ScrollToTop />
+      <EasterEggs />
+      <VoiceCommand />
       <AnimatePresence mode="wait">
         <Routes location={location} key={location.pathname}>
           <Route path="/" element={
